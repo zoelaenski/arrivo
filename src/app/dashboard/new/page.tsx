@@ -8,6 +8,7 @@ export default function NewInvoicePage() {
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
   const [wallet, setWallet] = useState('');
+  const [chain, setChain] = useState<'solana' | 'base'>('solana');
   const [dueDate, setDueDate] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -27,6 +28,7 @@ export default function NewInvoicePage() {
         description,
         amountUsdc: amount,
         recipientWallet: wallet,
+        chain,
         dueDate: dueDate || null,
       }),
     });
@@ -82,13 +84,20 @@ export default function NewInvoicePage() {
             />
           </Field>
 
-          <Field label="Your Solana wallet address">
+          <Field label="Pay on">
+            <select value={chain} onChange={(e) => setChain(e.target.value as 'solana' | 'base')} className="input">
+              <option value="solana">Solana (USDC)</option>
+              <option value="base">Base (private USDC via Gloam)</option>
+            </select>
+          </Field>
+
+          <Field label={chain === 'base' ? 'Gloam receive tag (optional, gloamr1…)' : 'Your Solana wallet address'}>
             <input
-              required
+              required={chain === 'solana'}
               value={wallet}
               onChange={(e) => setWallet(e.target.value)}
               className="input font-mono text-sm"
-              placeholder="Where the USDC should be sent"
+              placeholder={chain === 'base' ? 'Leave blank to use the default tag' : 'Where the USDC should be sent'}
             />
           </Field>
 

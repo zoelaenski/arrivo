@@ -16,7 +16,8 @@ export default async function PayPage({
     notFound();
   }
 
-  const wallet: string = invoice.recipient_wallet;
+  const isBase = invoice.chain === 'base';
+  const wallet: string = invoice.recipient_wallet ?? '';
   const shortWallet = `${wallet.slice(0, 4)}...${wallet.slice(-4)}`;
 
   return (
@@ -47,6 +48,18 @@ export default async function PayPage({
             </p>
           </div>
         ) : (
+          isBase ? (
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">
+                Pay privately on Base with Gloam. Use this payment request:
+              </p>
+              <textarea readOnly rows={5} value={invoice.gloam_requirements}
+                className="w-full font-mono text-xs border border-slate-200 rounded-lg p-2" />
+              <p className="text-xs text-slate-400">
+                Pay it with a Gloam agent or wallet, then send the payment credential to the invoice owner.
+              </p>
+            </div>
+          ) : (
           <>
             <PaymentQRCode
               recipientWallet={invoice.recipient_wallet}
@@ -59,6 +72,7 @@ export default async function PayPage({
               {shortWallet}.
             </p>
           </>
+          )
         )}
       </div>
     </div>

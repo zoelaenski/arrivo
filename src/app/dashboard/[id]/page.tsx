@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase-server';
 import PaymentQRCode from './payment-qr';
 import PaymentStatusPoller from './payment-status-poller';
 import CopyLinkButton from './copy-link-button';
+import BaseVerify from './base-verify';
 
 export default async function InvoiceDetailPage({
   params,
@@ -57,6 +58,12 @@ export default async function InvoiceDetailPage({
               </p>
             </div>
           ) : (
+            invoice.chain === 'base' ? (
+              <BaseVerify
+                invoiceId={invoice.id}
+                requirements={invoice.gloam_requirements}
+              />
+            ) : (
             <>
               <PaymentStatusPoller invoiceId={invoice.id} />
               <PaymentQRCode
@@ -70,6 +77,7 @@ export default async function InvoiceDetailPage({
                 USDC.
               </p>
             </>
+            )
           )}
         </div>
       </div>

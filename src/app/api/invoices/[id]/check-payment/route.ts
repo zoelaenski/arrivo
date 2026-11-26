@@ -37,6 +37,11 @@ export async function GET(
     return NextResponse.json({ status: 'paid' });
   }
 
+  // Base invoices are verified through /verify-base, not by watching Solana.
+  if (invoice.chain === 'base') {
+    return NextResponse.json({ status: 'pending' });
+  }
+
   const connection = new Connection(process.env.SOLANA_RPC_URL!);
   const usdcMint = new PublicKey(process.env.NEXT_PUBLIC_USDC_MINT!);
   const recipientWallet = new PublicKey(invoice.recipient_wallet);

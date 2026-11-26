@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@gloamtrade/sdk": "^0.9.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
     "@solana/pay": "^0.2.6",
     "@solana/spl-token": "^0.4.14",
     "@solana/web3.js": "^1.98.4",
@@ -19,7 +21,9 @@
     "qrcode.react": "^4.2.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "resend": "^6.17.1"
+    "resend": "^6.17.1",
+    "snarkjs": "^0.7.6",
+    "viem": "^2.58.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
